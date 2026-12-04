@@ -6,6 +6,10 @@ Personal portfolio inspired by Mac OS 8/9, built with HTML, CSS and JavaScript. 
 
 The site works like a classic Mac OS desktop: a menu bar at the top, a dock at the bottom and windows you can open, drag, minimize and close. The content (home, projects and now pages) lives inside an "Internet Explorer" window, with back/forward buttons and an address bar.
 
+## Website
+
+https://vitoryki.github.io/personal-portfolio/
+
 ## Features
 
 - **Desktop interface:** menu bar with dropdowns (about, contact, help), dock with hover zoom and windows that remember their position and state between pages

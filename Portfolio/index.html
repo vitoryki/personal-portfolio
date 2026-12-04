@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitor Sousa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desktop">
+
+    <h1 class="sr-only">Vitor Sousa</h1>
+
+    <ul class="menubar" id="menubar">
+      <li class="menu">
+        <button type="button" class="apple" aria-label="apple" aria-expanded="false"><span id="apple-logo"></span></button>
+        <ul class="dropdown">
+          <li><a href="#about-window" data-window="about-window" data-i18n="menu.about">about this page</a></li>
+        </ul>
+      </li>
+      <li class="menu">
+        <button type="button" aria-expanded="false" data-i18n="menu.contact">contact me</button>
+        <ul class="dropdown">
+          <li><a href="#contact-window" data-window="contact-window" data-i18n="menu.contactItem">contact me</a></li>
+        </ul>
+      </li>
+      <li class="menu">
+        <button type="button" aria-expanded="false" data-i18n="menu.help">help</button>
+        <ul class="dropdown">
+          <li><a href="#help-window" data-window="help-window" data-i18n="menu.helpItem">help</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <nav class="dock" aria-label="dock">
+      <ul class="dock-items">
+        <li class="dock-item">
+          <a href="#music-window" data-window="music-window" aria-label="music" style="background-image: url('icons/music.png')"></a>
+        </li>
+        <li class="dock-item">
+          <a href="#settings-window" data-window="settings-window" aria-label="settings" style="background-image: url('icons/settings.png')"></a>
+        </li>
+        <li class="dock-item">
+          <a href="#explorer-window" data-window="explorer-window" aria-label="Internet Explorer" title="Internet Explorer" style="background-image: url('icons/explorer.png')"></a>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="window" id="music-window" role="dialog" aria-label="music" hidden>
+      <div class="window-title">
+        <button class="window-close" aria-label="close"></button>
+        <span class="window-lines"></span>
+        <h2 class="window-name" data-i18n="win.music">music</h2>
+        <span class="window-lines"></span>
+        <button class="window-collapse" aria-label="minimize" aria-expanded="true"></button>
+      </div>
+      <div class="window-body player">
+        <div class="player-top">
+          <div class="player-left">
+            <div class="player-controls">
+              <button type="button" class="pbtn" data-player="prev" aria-label="previous">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h2v12H2zM14 2v12L5 8z"/></svg>
+              </button>
+              <button type="button" class="pbtn pbtn-play" data-player="play" aria-label="play">
+                <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2l11 6-11 6z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+              </button>
+              <button type="button" class="pbtn" data-player="next" aria-label="next">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12 2h2v12h-2zM2 2l9 6-9 6z"/></svg>
+              </button>
+            </div>
+            <input class="player-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="volume">
+          </div>
+          <div class="player-display">
+            <div class="player-title"></div>
+            <div class="player-sub"></div>
+            <div class="player-seekrow">
+              <span class="player-elapsed">0:00</span>
+              <input class="player-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="position">
+              <span class="player-total">0:00</span>
+            </div>
+          </div>
+          <div class="player-side">
+            <input class="player-search" type="search" placeholder="search" aria-label="search" data-i18n-attr="placeholder:player.search;aria-label:player.search">
+          </div>
+        </div>
+        <div class="player-main">
+          <div class="player-source">
+            <div class="player-source-head" data-i18n="player.source">source</div>
+            <ul>
+              <li class="active" data-i18n="player.library">library</li>
+            </ul>
+          </div>
+          <div class="player-list">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-i18n="player.song">song</th>
+                  <th data-i18n="player.time">time</th>
+                  <th data-i18n="player.artist">artist</th>
+                  <th data-i18n="player.album">album</th>
+                </tr>
+              </thead>
+              <tbody class="player-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="player-bottom">
+          <button type="button" class="pbtn pbtn-text" data-player="shuffle" aria-pressed="false" data-i18n="player.shuffle">shuffle</button>
+          <div class="player-status"></div>
+          <button type="button" class="pbtn pbtn-text" data-player="repeat" aria-pressed="false" data-i18n="player.repeat">repeat</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="settings-window" role="dialog" aria-label="settings" hidden>
+      <div class="window-title">
+        <button class="window-close" aria-label="close"></button>
+        <span class="window-lines"></span>
+        <h2 class="window-name" data-i18n="win.settings">settings</h2>
+        <span class="window-lines"></span>
+        <button class="window-collapse" aria-label="minimize" aria-expanded="true"></button>
+      </div>
+      <div class="window-body settings-body">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" role="tab" id="tab-general" aria-selected="true" aria-controls="panel-general" data-i18n="settings.general">general</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-general" aria-labelledby="tab-general">
+          <label class="check">
+            <input type="checkbox" id="setting-click-sound" checked>
+            <span class="check-box"></span>
+            <span class="check-label" data-i18n="settings.clickSound">mouse click sound</span>
+          </label>
+          <label class="field">
+            <span data-i18n="settings.language">language</span>
+            <select id="setting-language" class="select">
+              <option value="en">English</option>
+              <option value="pt">Português</option>
+              <option value="ja">日本語</option>
+              <option value="fr">Français (Canada)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="about-window" role="dialog" aria-label="about this page" hidden>
+      <div class="window-title">
+        <button class="window-close" aria-label="close"></button>
+        <span class="window-lines"></span>
+        <h2 class="window-name" data-i18n="win.about">about this page</h2>
+        <span class="window-lines"></span>
+        <button class="window-collapse" aria-label="minimize" aria-expanded="true"></button>
+      </div>
+      <div class="window-body window-text">
+        <p data-i18n="about.text">Inspired by mac OS 8 and 9 and other early 2000s operating systems. Made with HTML, CSS and JS.<br>By Vitor Guilherme.</p>
+      </div>
+    </section>
+
+    <section class="window" id="contact-window" role="dialog" aria-label="contact me" hidden>
+      <div class="window-title">
+        <button class="window-close" aria-label="close"></button>
+        <span class="window-lines"></span>
+        <h2 class="window-name" data-i18n="win.contact">contact me</h2>
+        <span class="window-lines"></span>
+        <button class="window-collapse" aria-label="minimize" aria-expanded="true"></button>
+      </div>
+      <div class="window-body window-text">
+        <p>
+  <span data-i18n="contact.email">e-mail:</span>
+  <a href="mailto:vgss@cesar.school">vgss@cesar.school</a><br>
+  linkedin:
+  <a href="https://www.linkedin.com/in/vitorguisousa/" target="_blank" rel="noopener noreferrer">linkedin.com/in/vitorguisousa</a><br>
+  github:
+  <a href="https://github.com/vitoryki" target="_blank" rel="noopener noreferrer">github.com/vitoryki</a>
+</p>
+      </div>
+    </section>
+
+    <section class="window" id="help-window" role="dialog" aria-label="help" hidden>
+      <div class="window-title">
+        <button class="window-close" aria-label="close"></button>
+        <span class="window-lines"></span>
+        <h2 class="window-name" data-i18n="win.help">help</h2>
+        <span class="window-lines"></span>
+        <button class="window-collapse" aria-label="minimize" aria-expanded="true"></button>
+      </div>
+      <div class="window-body window-text">
+        <p data-i18n="help.text">internet explorer: use it to see the pages "home", "projects" and "à la une".<br>music: a lil' music player for ya' with hand-picked songs ;D<br>settings: you can use to enable/disable things like the mouse click sound.</p>
+      </div>
+    </section>
+
+    <section class="window browser" id="explorer-window" role="dialog" aria-label="Internet Explorer" hidden>
+      <div class="window-title">
+        <button class="window-close" aria-label="close"></button>
+        <span class="window-lines"></span>
+        <h2 class="window-name">internet explorer</h2>
+        <span class="window-lines"></span>
+        <button class="window-collapse" aria-label="minimize" aria-expanded="true"></button>
+      </div>
+      <div class="window-body browser-body">
+        <div class="browser-toolbar">
+          <button type="button" data-action="back" data-i18n="browser.back">back</button>
+          <button type="button" data-action="forward" data-i18n="browser.forward">forward</button>
+          <button type="button" data-url="home.html" data-i18n="browser.home">home</button>
+          <button type="button" data-url="projects.html" data-i18n="browser.projects">projects</button>
+          <button type="button" data-url="now.html" data-i18n="browser.now">à la une</button>
+        </div>
+        <form class="browser-address">
+          <label for="explorer-url" data-i18n="browser.address">address:</label>
+          <input class="browser-url" id="explorer-url" type="text" autocomplete="off" spellcheck="false">
+          <button class="browser-go" type="submit" data-i18n="browser.go">Go</button>
+        </form>
+        <div class="browser-page">
+          <iframe class="browser-frame" title="page"></iframe>
+        </div>
+      </div>
+      <div class="browser-resize" aria-label="resize" role="separator"></div>
+    </section>
+
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
